@@ -85,3 +85,4 @@
   #End DeltaV additions
   equipment:
     outerClothing: ClothingOuterWinterHoS
+  groupBy: "wintercoat" #DeltaV

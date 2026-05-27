@@ -14,11 +14,13 @@
   id: WardenJumpsuit
   equipment:
     jumpsuit: ClothingUniformJumpsuitWarden
+  groupBy: "jumpsuit" #DeltaV
 
 - type: loadout
   id: WardenJumpskirt
   equipment:
     jumpsuit: ClothingUniformJumpskirtWarden
+  groupBy: "jumpskirt" #DeltaV
 
 # OuterClothing
 - type: loadout
@@ -37,3 +39,4 @@
       time: 72000 # 20hr
   equipment:
     outerClothing: ClothingOuterWinterWarden
+  groupBy: "wintercoat" #DeltaV

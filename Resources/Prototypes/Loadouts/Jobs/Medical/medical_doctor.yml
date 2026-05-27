@@ -76,15 +76,18 @@
     head: ClothingHeadNurseHat
 
 # Jumpsuit
+
 - type: loadout
   id: MedicalDoctorJumpsuit
   equipment:
     jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+  groupBy: "jumpsuit" #DeltaV
 
 - type: loadout
   id: MedicalDoctorJumpskirt
   equipment:
     jumpsuit: ClothingUniformJumpskirtMedicalDoctor
+  groupBy: "jumpskirt" #DeltaV
 
 - type: loadout
   id: SeniorPhysicianJumpsuit
@@ -93,6 +96,7 @@
     proto: SeniorPhysician
   equipment:
     jumpsuit: ClothingUniformJumpsuitSeniorPhysician
+  groupBy: "jumpsuit" #DeltaV
 
 - type: loadout
   id: SeniorPhysicianJumpskirt
@@ -101,6 +105,7 @@
     proto: SeniorPhysician
   equipment:
     jumpsuit: ClothingUniformJumpskirtSeniorPhysician
+  groupBy: "jumpskirt" #DeltaV
 
 - type: loadout
   id: MedicalBlueScrubs
@@ -141,6 +146,7 @@
   id: MedicalDoctorWintercoat
   equipment:
     outerClothing: ClothingOuterWinterMed
+  groupBy: "wintercoat" #DeltaV
 
 - type: loadout
   id: SeniorPhysicianLabCoat
@@ -149,12 +155,14 @@
     proto: SeniorPhysician
   equipment:
     outerClothing: ClothingOuterCoatLabSeniorPhysician
+  groupBy: "labcoat" #DeltaV
 
 # Shoes
 - type: loadout
   id: MedicalWinterBoots
   equipment:
     shoes: ClothingShoesBootsWinterMed
+  groupBy: "winterboots" #DeltaV
 
 # ID
 - type: loadout
@@ -175,6 +183,7 @@
   id: NitrileGloves
   equipment:
     gloves: ClothingHandsGlovesNitrile
+  groupBy: "glove" #DeltaV
 
 #Masks
 - type: loadout
