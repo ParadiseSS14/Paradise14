@@ -3,7 +3,7 @@
   name: damage-type-shadow
   armorCoefficientPrice: 1
   armorFlatPrice: 1
-  
+
 - type: damageType
   id: Soul
   name: damage-type-soul
