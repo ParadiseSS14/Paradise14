@@ -1,0 +1,19 @@
+- type: entity
+  name: death certificate
+  parent: PaperTemplate
+  id: PaperTemplateMedicalDeathCertificate
+  description: 'A way to Certify death of an individual.'
+  components:
+  - type: Paper
+    contentSize: 10000
+    content: paperwork-medical-death-certificate
+
+- type: entity
+  name: order of dismissal (medically unfit)
+  parent: PaperTemplate
+  id: PaperTemplateMedicalOrderOfDismissalMedicallyUnfit
+  description: 'To declare someone Medically unfit to work.'
+  components:
+  - type: Paper
+    contentSize: 10000
+    content: paperwork-medical-order-of-dismissal-medically-unfit

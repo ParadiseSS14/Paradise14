@@ -1,0 +1,45 @@
+﻿- type: latheRecipePack
+  id: PrinterDocuments
+  recipes:
+  - PaperTemplateCommandEmergencyPersonnelRecovery
+  - PaperTemplateCommandStationRequestForAssistanceRecipe
+  - PaperTemplateEngineeringBuildingPermitRecipe
+  - PaperTemplateEpistemicsBorgificationNoticeRecipe
+  - PaperTemplateEpistemicsProductionRequestRecipe
+  - PaperTemplateEpistemicsPsionicSelfIdentificationRecipe
+  - PaperTemplateHopAccessPermitRecipe
+  - PaperTemplateHopJobTransferRequestRecipe
+  - PaperTemplateHopCrewmateIdentificationRecipe
+  - PaperTemplateHopFormalComplaintRecipe
+  - PaperTemplateHopOrderOfDismissalRecipe
+  - PaperTemplateHopDismissalOfDepartmentHeadRecipe
+  - PaperTemplateHopEmploymentApplicationRecipe
+  - PaperTemplateJusticePardonRequestRecipe
+  - PaperTemplateJusticeRestrainingOrderRecipe
+  - PaperTemplateJusticeTrialDocketCivilRecipe
+  - PaperTemplateJusticeTrialDocketCriminalRecipe
+  - PaperTemplateJusticeTrialDocketTestimonyRecipe
+  - PaperTemplateLogisticsCargoRequestRecipe
+  - PaperTemplateMedicalOrderOfDismissalMedicallyUnfitRecipe
+  - PaperTemplateMedicalDeathCertificateRecipe
+  - PaperTemplateSecurityArrestReportRecipe
+  - PaperTemplateSecurityArrestWarrantRecipe
+  - PaperTemplateSecurityDepartSearchWarrantRecipe
+  - PaperTemplateSecurityDetectiveReportRecipe
+  - PaperTemplateSecurityFurloughRequestRecipe
+  - PaperTemplateSecurityIndividualSearchWarrantRecipe
+  - PaperTemplateSecurityInmateRequestRecipe
+  - PaperTemplateSecurityVisitationRequestRecipe
+  - PaperTemplateSecurityRestrictedEquipmentPermitRecipe
+  - PaperTemplateSecurityRestrictedWeaponsPermitRecipe
+  - PaperTemplateServiceBotanyRequestRecipe
+  - PaperTemplateServiceRestrictedPlantPermitRecipe
+
+- type: latheRecipePack
+  id: EmagPrinterDocuments
+  recipes:
+  - PrintedDocumentErrorLoadingFormHeaderRecipe
+  - PrintedDocumentNoticeOfLiquidationRecipe
+  - PrintedDocumentBusinessDealRecipe
+  - PrintedDocumentNoteBeginningMilitaryActionsRecipe
+  - PrintedDocumentReportAccomplishmentGoalsRecipe
