@@ -1,103 +1,159 @@
 - type: construction
-  id: N14RugMat
-  graph: N14RugMatRecipe
-  startNode: start
-  targetNode: matBlank
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
-
-- type: construction
-  id: N14RugMatWelcome
-  graph: N14RugMatWelcomeRecipe
-  startNode: start
-  targetNode: matWelcome
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
-
-- type: construction
   id: N14RugBlue
   graph: N14RugRecipes
   startNode: start
-  targetNode: blueRug
+  targetNode: n14RugBlue
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
 
 - type: construction
-  id: N14RugBrown
+  id: N14RugPurple
   graph: N14RugRecipes
   startNode: start
-  targetNode: brownRug
+  targetNode: n14RugPurple
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
 
 - type: construction
   id: N14RugRed
   graph: N14RugRecipes
   startNode: start
-  targetNode: redRug
+  targetNode: n14RugRed
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
 
 - type: construction
   id: N14RugYellow
   graph: N14RugRecipes
   startNode: start
-  targetNode: orangeRug
+  targetNode: n14RugYellow
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
 
 - type: construction
-  id: N14RugMatRubberLarge
-  graph: N14RugRecipes
+  id: MatFancyBlue
+  graph: Mat
   startNode: start
-  targetNode: RubberMat
+  targetNode: matFancyBlue
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
 
 - type: construction
-  id: N14RugShag
-  graph: N14RugRecipes
+  id: MatFancyPurple
+  graph: Mat
   startNode: start
-  targetNode: rugShag
+  targetNode: matFancyPurple
   category: construction-category-furniture
   objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-  - !type:TileNotBlocked
-  hide: false
+
+- type: construction
+  id: MatFancyRed
+  graph: Mat
+  startNode: start
+  targetNode: matFancyRed
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatFancyYellow
+  graph: Mat
+  startNode: start
+  targetNode: matFancyYellow
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatBlack
+  graph: Mat
+  startNode: start
+  targetNode: matBlack
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatPurple
+  graph: Mat
+  startNode: start
+  targetNode: matPurple
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatRed
+  graph: Mat
+  startNode: start
+  targetNode: matRed
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatBlue
+  graph: Mat
+  startNode: start
+  targetNode: matBlue
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatLightBlue
+  graph: Mat
+  startNode: start
+  targetNode: matLightBlue
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatBrown
+  graph: Mat
+  startNode: start
+  targetNode: matBrown
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatGray
+  graph: Mat
+  startNode: start
+  targetNode: matGray
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatGreen
+  graph: Mat
+  startNode: start
+  targetNode: matGreen
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatLightBrown
+  graph: Mat
+  startNode: start
+  targetNode: matLightBrown
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatOrange
+  graph: Mat
+  startNode: start
+  targetNode: matOrange
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatWhite
+  graph: Mat
+  startNode: start
+  targetNode: matWhite
+  category: construction-category-furniture
+  objectType: Structure
+
+- type: construction
+  id: MatYellow
+  graph: Mat
+  startNode: start
+  targetNode: matYellow
+  category: construction-category-furniture
+  objectType: Structure

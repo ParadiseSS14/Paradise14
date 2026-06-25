@@ -105,3 +105,126 @@
   - type: Construction
     graph: Seat
     node: chairComfyPurple
+
+#region N14
+
+- type: entity
+  parent: ChairWood
+  id: N14ChairArmchair
+  name: armchair
+  description: A padded armchair.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/n14.rsi
+    state: armchair
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairArmchair
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairBarRetro
+  name: retro chair
+  description: You spin me right 'round, baby.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/n14.rsi
+    state: retro_chair
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairRetro
+
+- type: entity
+  parent: ChairBase
+  id: N14ChairDinerBench
+  name: diner chair
+  description: A cozy diner chair.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/Diner/diner_chair.rsi
+    state: diner_chair
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairDiner
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairOfficeErgonomic
+  name: ergonomic office chair
+  description: A chair that guranteed productivity.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/n14.rsi
+    state: ergo_chair
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairErgonomic
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairCaptain
+  name: captain chair
+  description: A chair fit for a captain.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/n14.rsi
+    state: captain_chair
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairCaptain
+
+- type: entity
+  parent: N14ChairDinerBench
+  id: N14ChairDinerLeft
+  name: diner chair
+  suffix: Left
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/Diner/diner_chair.rsi
+    state: diner_chair_left
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairDinerLeft
+
+- type: entity
+  parent: N14ChairDinerBench
+  id: N14ChairDinerRight
+  name: diner chair
+  suffix: Right
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/Diner/diner_chair.rsi
+    state: diner_chair_right
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairDinerRight
+
+- type: entity
+  parent: N14ChairDinerBench
+  id: N14ChairDinerCornerLeft
+  name: diner chair
+  suffix: Left
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/Diner/diner_chair_corner.rsi
+    layers:
+    - state: left
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairDinerCornerLeft
+
+- type: entity
+  parent: N14ChairDinerBench
+  id: N14ChairDinerCornerRight
+  name: diner chair
+  suffix: Right
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Furniture/Chairs/Diner/diner_chair_corner.rsi
+    layers:
+    - state: right
+  - type: Construction
+    graph: N14Seat
+    node: n14ChairDinerCornerRight

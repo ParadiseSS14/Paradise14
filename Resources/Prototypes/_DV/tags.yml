@@ -281,3 +281,24 @@
 
 - type: Tag
   id: PurifyingSalts
+
+- type: Tag
+  id: Cornmeal
+
+- type: Tag
+  id: Flour
+
+- type: Tag
+  id: OliveOil
+
+- type: Tag
+  id: Rice
+
+- type: Tag
+  id: Sugar
+
+- type: Tag
+  id: RegenerativeMesh
+
+- type: Tag
+  id: MedicatedSuture

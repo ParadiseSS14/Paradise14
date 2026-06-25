@@ -10,3 +10,113 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+
+# Shelves
+- type: construction
+  id: LargeWoodStandingShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: largeWoodStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: LargeMetalStandingShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: largeMetalStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: WoodStandingDrawerShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: largeWoodDrawerStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: MetalStandingShelfMedical
+  graph: StandingShelf
+  startNode: start
+  targetNode: metalStandingShelfMedical
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: MetalStandingShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: metalStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: SmallWoodStandingShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: smallWoodStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: SmallMetalStandingShelf
+  graph: StandingShelf
+  startNode: start
+  targetNode: smallMetalStandingShelf
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+#Stands
+- type: construction
+  id: FruitStand
+  graph: StandingShelf
+  startNode: start
+  targetNode: fruitStand
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: FoodStand
+  graph: StandingShelf
+  startNode: start
+  targetNode: foodStand
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

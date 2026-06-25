@@ -1,0 +1,495 @@
+# Bases
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: WoodStandingShelfBase
+  name: wooden standing shelf
+  description: A piece of furniture to store or display things.
+  components:
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 4
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    - 0,3,3,4
+    maxItemSize: Normal
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Anchorable
+  - type: Rotatable
+
+- type: entity
+  abstract: true
+  parent: WoodStandingShelfBase
+  id: MetalStandingShelfBase
+  name: metal standing shelf
+  components:
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 3
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+#region Shelves
+
+- type: entity
+  parent: WoodStandingShelfBase
+  id: SmallWoodStandingShelf
+  name: small wooden standing shelf
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/small_shelves.rsi
+    state: wood
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 50
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Construction
+    graph: StandingShelf
+    node: smallWoodStandingShelf
+
+- type: entity
+  parent: MetalStandingShelfBase
+  id: SmallMetalStandingShelf
+  name: small metal standing shelf
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/small_shelves.rsi
+    state: metal
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 60
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Construction
+    graph: StandingShelf
+    node: smallMetalStandingShelf
+
+- type: entity
+  parent: WoodStandingShelfBase
+  id: LargeWoodStandingShelf
+  name: large wooden standing shelf
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/big_shelves.rsi
+    state: wood
+    offset: "0.35,0.2"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,1.0,0.35"
+        density: 65
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Storage
+    grid:
+    - 0,0,4,5
+    maxItemSize: Large
+  - type: Construction
+    graph: StandingShelf
+    node: largeWoodStandingShelf
+
+- type: entity
+  parent: MetalStandingShelfBase
+  id: LargeMetalStandingShelf
+  name: large metal standing shelf
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/big_shelves.rsi
+    state: metal
+    offset: "0.35,0.2"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,1.0,0.35"
+        density: 75
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Storage
+    grid:
+    - 0,0,4,5
+    maxItemSize: Large
+  - type: Construction
+    graph: StandingShelf
+    node: largeMetalStandingShelf
+
+- type: entity
+  parent: WoodStandingShelfBase
+  id: LargeWoodDrawerStandingShelf
+  name: large wooden standing shelf with drawers
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/big_shelves.rsi
+    offset: "0.47,0.3"
+    layers:
+    - state: wood_drawers
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: wood_drawers_open
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.2,1.2,0.6"
+        density: 70
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      entity_storage: !type:Container
+  - type: EntityStorageVisuals
+    stateDoorClosed: wood_drawers
+    stateDoorOpen: wood_drawers_open
+  - type: EntityStorage
+    closeSound:
+      path: /Audio/Effects/woodenclosetclose.ogg
+    openSound:
+      path: /Audio/Effects/woodenclosetopen.ogg
+  - type: Storage
+    grid:
+    - 0,0,4,2
+    - 0,5,4,6
+    maxItemSize: Large
+  - type: Construction
+    graph: StandingShelf
+    node: largeWoodDrawerStandingShelf
+    containers:
+    - entity_storage
+
+- type: entity
+  parent: MetalStandingShelfBase
+  id: MetalStandingShelfMedical
+  name: medical standing shelf cabinet
+  description: A white medical cabinet with a blue cross on the door.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/metal_medical.rsi
+    layers:
+    - state: shelf
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: bloodpack
+      map: ["bloodpack"]
+      visible: false
+    - state: bruisepack
+      map: ["bruisepack"]
+      visible: false
+    - state: gauze
+      map: ["gauze"]
+      visible: false
+    - state: mesh
+      map: ["mesh"]
+      visible: false
+    - state: ointment
+      map: ["ointment"]
+      visible: false
+    - state: suture
+      map: ["suture"]
+      visible: false
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.2,0.4,0.4"
+        density: 70
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      entity_storage: !type:Container
+  - type: EntityStorageVisuals
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: EntityStorage
+  - type: Storage
+    grid:
+    - 0,0,5,5
+  - type: ItemMapper
+    sprite: _DV/Structures/Storage/Shelves/metal_medical.rsi
+    mapLayers:
+      bloodpack:
+        whitelist:
+          tags:
+            - Bloodpack
+      bruisepack:
+        whitelist:
+          tags:
+            - Brutepack
+      gauze:
+        whitelist:
+          tags:
+            - Gauze
+      mesh:
+        whitelist:
+          tags:
+            - RegenerativeMesh
+      ointment:
+        whitelist:
+          tags:
+            - Ointment
+      suture:
+        whitelist:
+          tags:
+            - MedicatedSuture
+  - type: Construction
+    graph: StandingShelf
+    node: metalStandingShelfMedical
+    containers:
+    - entity_storage
+
+- type: entity
+  parent: MetalStandingShelfMedical
+  id: MetalStandingShelfMedicalFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Brutepack
+          amount: 3
+        - id: Bloodpack
+          amount: 2
+        - id: Ointment
+          amount: 3
+        - id: Gauze
+          amount: 2
+        - id: RegenerativeMesh
+        - id: MedicatedSuture
+
+- type: entity
+  parent: MetalStandingShelfBase
+  id: MetalStandingShelf
+  name: metal standing shelf
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/Shelves/metal_kitchen.rsi
+    layers:
+    - state: shelf
+      map: ["enum.StorageVisualLayers.Base"]
+      visible: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.3,0.4,0.3"
+        density: 65
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Appearance
+  - type: Storage
+    grid:
+    - 0,0,3,5
+    maxItemSize: Normal
+  - type: ItemMapper
+    sprite: _DV/Structures/Storage/Shelves/metal_kitchen.rsi
+    mapLayers:
+      cheese:
+        whitelist:
+          tags:
+            - Cheese
+      cornmeal:
+        whitelist:
+          tags:
+            - Cornmeal
+      flour:
+        whitelist:
+          tags:
+            - Flour
+      oliveoil:
+        whitelist:
+          tags:
+            - OliveOil
+      rice:
+        whitelist:
+          tags:
+            - Rice
+      sugar:
+        whitelist:
+          tags:
+            - Sugar
+  - type: Construction
+    graph: StandingShelf
+    node: metalStandingShelf
+
+- type: entity
+  parent: MetalStandingShelf
+  id: MetalStandingShelfFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReagentContainerCornmeal
+          amount: 2
+        - id: ReagentContainerFlour
+          amount: 2
+        - id: ReagentContainerSugar
+          amount: 2
+        - id: ReagentContainerOliveoil
+          amount: 2
+        - id: ReagentContainerRice
+          amount: 2
+        - id: FoodCheese
+          amount: 2
+
+#endregion
+
+#region Stands
+
+- type: entity
+  parent: WoodStandingShelfBase
+  id: FruitStand
+  name: wooden fruit stand
+  description: A wooden stand, perfect for storing fruit.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/fruitstand.rsi
+    layers:
+    - state: stand
+    - state: fruit-0
+      map: ["enum.StorageFillLayers.Fill"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.2,0.35,0.2"
+        density: 45
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: StorageFillVisualizer
+    maxFillLevels: 5
+    fillBaseName: fruit
+  - type: Appearance
+  - type: Storage
+    grid:
+    - 0,0,4,3
+    maxItemSize: Normal
+    whitelist:
+      tags:
+      - Fruit
+      - Vegetable
+  - type: Construction
+    graph: StandingShelf
+    node: fruitStand
+
+- type: entity
+  parent: MetalStandingShelfBase
+  id: FoodStand
+  name: metal food stand
+  description: A metal display, perfect for storing food.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Storage/delistand.rsi
+    layers:
+    - state: stand
+    - state: food-0
+      map: ["enum.StorageFillLayers.Fill"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.3,0.45,0.3"
+        density: 70
+        mask:
+        - TableMask
+        layer:
+        - MidImpassable
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 5
+    fillBaseName: food
+  - type: Storage
+    grid:
+    - 0,0,5,4
+    maxItemSize: Normal
+    whitelist:
+      components:
+      - Edible
+  - type: Construction
+    graph: StandingShelf
+    node: foodStand
+
+#endregion

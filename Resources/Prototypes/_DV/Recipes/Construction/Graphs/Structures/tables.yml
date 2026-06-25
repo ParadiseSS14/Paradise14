@@ -4,197 +4,297 @@
   graph:
     - node: start
       actions:
-        - !type:DeleteEntity
+        - !type:DestroyEntity
       edges:
-        - to: N14WoodFrame
+        - to: tableWoodFrameDV
+          completed:
+            - !type:SnapToGrid
           steps:
             - material: WoodPlank
               amount: 2
               doAfter: 2
-        - to: N14MetalFrame
+        - to: tableMetalFrameDV
+          completed:
+            - !type:SnapToGrid
           steps:
             - material: Steel
               amount: 2
               doAfter: 2
-        - to: N14DeskWood
+        - to: n14TableWoodSquare
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: n14TableWoodRound
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: n14TableWoodStand
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: n14TableWoodLow
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: n14TableMetalRolling
           completed:
             - !type:SnapToGrid
               southRotation: true
           steps:
             - material: Steel
-              amount: 6
-            - material: WoodPlank
-              amount: 4
-              doAfter: 5
-        - to: N14WoodWideOval
+              amount: 3
+              doAfter: 2
+        - to: n14TableWoodenOvalWide
+          completed:
+          - !type:SnapToGrid
+            southRotation: true
+          steps:
+          - material: WoodPlank
+            amount: 4
+            doAfter: 2
+          - material: MetalRod
+            amount: 2
+            doAfter: 1
+        - to: n14TableWoodenSquareWide
+          completed:
+          - !type:SnapToGrid
+            southRotation: true
+          steps:
+          - material: WoodPlank
+            amount: 4
+            doAfter: 2
+          - material: MetalRod
+            amount: 2
+            doAfter: 1
+        - to: counterWoodFrameDV
           completed:
             - !type:SnapToGrid
               southRotation: true
           steps:
             - material: WoodPlank
-              amount: 6
-              doAfter: 4
-        - to: N14WoodSquareWide
+              amount: 2
+              doAfter: 1
+        - to: counterMetalFrameDV
           completed:
             - !type:SnapToGrid
               southRotation: true
-          steps:
-            - material: WoodPlank
-              amount: 6
-              doAfter: 4
-        - to: N14DeskMetal
-          completed:
-            - !type:SnapToGrid
           steps:
             - material: Steel
-              amount: 7
-              doAfter: 5
-        - to: N14WoodSquare
-          completed:
-            - !type:SnapToGrid
-          steps:
-            - material: WoodPlank
               amount: 2
               doAfter: 1
-
-        - to: N14WoodRound
+        - to: n14TableMetalRound
           completed:
-            - !type:SnapToGrid
-          steps:
-            - material: WoodPlank
-              amount: 2
-              doAfter: 1
-
-        - to: N14WoodLow
-          completed:
-            - !type:SnapToGrid
-          steps:
-            - material: WoodPlank
-              amount: 2
-              doAfter: 1
-
-        - to: N14WoodStand
-          completed:
-            - !type:SnapToGrid
-          steps:
-            - material: WoodPlank
-              amount: 2
-              doAfter: 1
-
-        - to: N14MetalRound
-          completed:
-            - !type:SnapToGrid
+          - !type:SnapToGrid
+            southRotation: true
           steps:
           - material: Steel
             amount: 2
             doAfter: 1
-
-        - to: N14WoodCraftCounter
+        - to: tableMetalGrate
           steps:
-            - material: WoodPlank
-              amount: 2
-            - material: FloorTileWoodLarge
-              amount: 2
-              doAfter: 3
+          - material: MetalRod
+            amount: 4
+            doAfter: 1
 
-        - to: N14WoodCraftCounterBend
-          steps:
-            - material: FloorTileWoodLarge
-              amount: 2
-              doAfter: 3
-            - material: WoodPlank
-              amount: 2
+# Wooden Tables with Frame
 
-        - to: N14WoodCraftCounterIntersect
-          steps:
-            - material: FloorTileWoodLarge
-              amount: 6
-              doAfter: 3
-            - material: WoodPlank
-              amount: 2
-
-    - node: N14WoodFrame
-      entity: N14WoodTableFrame
+    - node: tableWoodFrameDV
+      entity: TableWoodFrameDV
       edges:
         - to: start
           completed:
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 2
-            - !type:DeleteEntity
           steps:
             - tool: Prying
               doAfter: 1
-
-        - to: N14WoodCounter
+        - to: n14TableDeskWood
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 2
+            - material: WoodPlank
+              amount: 3
+              doAfter: 3
+        - to: n14TableDeskWoodMetal
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 2
+            - material: WoodPlank
+              amount: 3
+              doAfter: 3
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+        - to: n14TableDeskWoodSmall
+          completed:
+            - !type:SnapToGrid
           steps:
             - material: WoodPlank
+              amount: 3
+              doAfter: 3
+            - tool: Screwing
+              doAfter: 2
+            - material: MetalRod
               amount: 4
-              doAfter: 0.5
-            - tool: Screwing
               doAfter: 1
-
-        - to: N14WoodCounterBend
+        - to: n14TableCasinoPool
+          completed:
+          - !type:SnapToGrid
           steps:
-            - tool: Anchoring
-              doAfter: 1
-            - material: WoodPlank
-              amount: 4
-              doAfter: 1
-            - tool: Screwing
-              doAfter: 1
-
-        - to: N14WoodCounterIntersect
-          steps:
-            - tool: Screwing
-              doAfter: 1
-            - material: WoodPlank
-              amount: 6
-              doAfter: 0.5
-            - tool: Screwing
-              doAfter: 1.5
-
-    - node: N14MetalFrame
-      entity: N14MetalTableFrame
-      edges:
-      - to: start
-        completed:
-          - !type:SpawnPrototype
-            prototype: SheetSteel1
+          - tool: Screwing
+            doAfter: 2
+          - material: Cloth
+            amount: 4
+            doAfter: 1
+          - material: Steel
             amount: 2
-          - !type:DeleteEntity
-        steps:
-          - tool: Prying
             doAfter: 1
-
-      - to: N14MetalCounter
-        steps:
-          - material: Steel
+          - material: MetalRod
+            amount: 2
+            doAfter: 1
+          - material: WoodPlank
+            amount: 4
+            doAfter: 3
+        - to: n14TableCasinoCards
+          completed:
+          - !type:SnapToGrid
+          steps:
+          - material: Cloth
             amount: 4
             doAfter: 1
-          - tool: Welding
-            doAfter: 1
-
-      - to: N14MetalCounterBend
-        steps:
-          - tool: Anchoring
-            doAfter: 1
-          - material: Steel
+          - material: WoodPlank
+            amount: 4
+            doAfter: 3
+          - material: MetalRod
             amount: 4
             doAfter: 1
-          - tool: Welding
-            doAfter: 1
+          - tool: Screwing
+            doAfter: 2
 
-      - to: N14MetalCounterIntersect
-        steps:
-          - tool: Welding
-            doAfter: 1.75
-          - material: Steel
-            amount: 6
-            doAfter: 1
+# Metal Tables with Frame
+
+    - node: tableMetalFrameDV
+      entity: TableMetalFrameDV
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 1
+        - to: n14TableDeskMetal
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 2
+            - material: Steel
+              amount: 4
+              doAfter: 4
+        - to: n14TableDeskMetalLegs
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Steel
+              amount: 4
+              doAfter: 4
+            - material: MetalRod
+              amount: 4
+              doAfter: 2
+            - tool: Screwing
+              doAfter: 2
+        - to: n14TableDeskMetalSmall
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - tool: Screwing
+              doAfter: 2
+            - material: Steel
+              amount: 4
+              doAfter: 4
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
 
 
-    - node: N14WoodSquare
+# Counters
+
+    - node: counterWoodFrameDV
+      entity: CounterWoodFrameDV
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 1
+        - to: tableCounterWoodDV
+          steps:
+            - material: WoodPlank
+              amount: 1
+              doAfter: 1
+        - to: tableCounterCraftDV
+          steps:
+            - material: FloorTileWoodLarge
+              amount: 2
+              doAfter: 1
+
+    - node: counterMetalFrameDV
+      entity: CounterMetalFrameDV
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 1
+            - tool: Screwing
+              doAfter: 1
+        - to: tableCounterMetalDV
+          steps:
+            - material: Steel
+              amount: 1
+
+#region Deconstruction
+# Small Tables
+
+    - node: n14TableWoodSquare
       entity: N14TableWoodSquare
       edges:
         - to: start
@@ -202,12 +302,11 @@
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 2
-            - !type:DeleteEntity
           steps:
-            - tool: Anchoring
+            - tool: Prying
               doAfter: 1
 
-    - node: N14WoodRound
+    - node: n14TableWoodRound
       entity: N14TableWoodRound
       edges:
         - to: start
@@ -215,12 +314,11 @@
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 2
-            - !type:DeleteEntity
           steps:
             - tool: Prying
               doAfter: 1
 
-    - node: N14WoodLow
+    - node: n14TableWoodLow
       entity: N14TableWoodLow
       edges:
         - to: start
@@ -228,12 +326,11 @@
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 2
-            - !type:DeleteEntity
           steps:
             - tool: Prying
               doAfter: 1
 
-    - node: N14WoodStand
+    - node: n14TableWoodStand
       entity: N14TableWoodStand
       edges:
         - to: start
@@ -241,134 +338,23 @@
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 2
-            - !type:DeleteEntity
           steps:
             - tool: Prying
               doAfter: 1
 
-    - node: N14WoodCounter
-      entity: N14TableCounter
-      edges:
-        - to: N14WoodFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 4
-          steps:
-            - tool: Prying
-              doAfter: 3
-
-    - node: N14WoodCounterBend
-      entity: N14TableCounterBend
-      edges:
-        - to: N14WoodFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 4
-          steps:
-            - tool: Prying
-              doAfter: 3
-
-    - node: N14WoodCounterIntersect
-      entity: N14TableCounterIntersect
-      edges:
-        - to: N14WoodFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 6
-          steps:
-            - tool: Prying
-              doAfter: 4
-        - to: N14WoodCounterCross
-          steps:
-            - material: WoodPlank
-              amount: 4
-              doAfter: 0.5
-            - tool: Screwing
-              doAfter: 2.5
-
-    - node: N14WoodCounterCross
-      entity: N14TableCounterCross
-      edges:
-        - to: N14WoodCounterIntersect
-          completed:
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 4
-          steps:
-            - tool: Prying
-              doAfter: 3
-
-    - node: N14WoodCraftCounter
-      entity: N14TableCounterCraft
+    - node: n14TableMetalRolling
+      entity: N14TableMetalRolling
       edges:
         - to: start
           completed:
             - !type:SpawnPrototype
-              prototype: FloorTileItemWoodLarge
-              amount: 2
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 2
-            - !type:DeleteEntity
+              prototype: SheetSteel1
+              amount: 3
           steps:
             - tool: Prying
-              doAfter: 3
-
-    - node: N14WoodCraftCounterBend
-      entity: N14TableCounterCraftBend
-      edges:
-        - to: start
-          completed:
-            - !type:SpawnPrototype
-              prototype: FloorTileItemWoodLarge
-              amount: 2
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 2
-            - !type:DeleteEntity
-          steps:
-            - tool: Prying
-              doAfter: 3
-
-    - node: N14WoodCraftCounterIntersect
-      entity: N14TableCounterCraftIntersect
-      edges:
-        - to: start
-          completed:
-            - !type:SpawnPrototype
-              prototype: FloorTileItemWoodLarge
-              amount: 6
-            - !type:SpawnPrototype
-              prototype: MaterialWoodPlank1
-              amount: 2
-            - !type:DeleteEntity
-          steps:
-            - tool: Prying
-              doAfter: 3
-        - to: N14WoodCraftCounterCross
-          steps:
-            - material: FloorTileWoodLarge
-              amount: 4
               doAfter: 1
-            - tool: Screwing
-              doAfter: 1.75
 
-    - node: N14WoodCraftCounterCross
-      entity: N14TableCounterCraftCross
-      edges:
-        - to: N14WoodCraftCounterIntersect
-          completed:
-            - !type:SpawnPrototype
-              prototype: FloorTileItemWoodLarge
-              amount: 4
-          steps:
-            - tool: Prying
-              doAfter: 2
-
-    - node: N14MetalRound
+    - node: n14TableMetalRound
       entity: N14TableMetalRound
       edges:
         - to: start
@@ -376,137 +362,217 @@
             - !type:SpawnPrototype
               prototype: SheetSteel1
               amount: 2
-            - !type:DeleteEntity
           steps:
-            - tool: Welding
+            - tool: Prying
               doAfter: 1
 
+# Tables/Desk
 
-    - node: N14MetalCounter
-      entity: N14TableCounterMetal
-      edges:
-        - to: N14MetalFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 4
-          steps:
-            - tool: Welding
-              doAfter: 3
-            - tool: Prying
-              doAfter: 2
-
-
-    - node: N14MetalCounterBend
-      entity: N14TableCounterMetalBend
-      edges:
-        - to: N14MetalFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 4
-          steps:
-            - tool: Welding
-              doAfter: 3
-            - tool: Prying
-              doAfter: 2
-
-    - node: N14MetalCounterIntersect
-      entity: N14TableCounterMetalIntersect
-      edges:
-        - to: N14MetalFrame
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 6
-          steps:
-            - tool: Welding
-              doAfter: 4
-            - tool: Anchoring
-              doAfter: 3
-
-        - to: N14MetalCounterCross
-          steps:
-            - material: Steel
-              amount: 4
-              doAfter: 1
-            - tool: Welding
-              doAfter: 2
-
-
-    - node: N14MetalCounterCross
-      entity: N14TableCounterMetalCross
-      edges:
-        - to: N14MetalCounterIntersect
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 4
-          steps:
-            - tool: Welding
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-
-
-    - node: N14WoodWideOval
+    - node: n14TableWoodenOvalWide
       entity: N14TableWoodenOvalWide
       edges:
         - to: start
           completed:
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
-              amount: 6
-            - !type:DeleteEntity
+              amount: 4
           steps:
             - tool: Prying
               doAfter: 3
 
-
-    - node: N14WoodSquareWide
+    - node: n14TableWoodenSquareWide
       entity: N14TableWoodenSquareWide
       edges:
         - to: start
           completed:
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
-              amount: 6
-            - !type:DeleteEntity
+              amount: 4
           steps:
             - tool: Prying
               doAfter: 3
 
-
-    - node: N14DeskWood
+    - node: n14TableDeskWood
       entity: N14TableDeskWood
       edges:
-        - to: start
+        - to: tableWoodFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 3
+          steps:
+            - tool: Prying
+              doAfter: 4
+            - tool: Screwing
+              doAfter: 4
+
+    - node: n14TableDeskWoodMetal
+      entity: N14TableDeskWoodMetal
+      edges:
+        - to: tableWoodFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 4
+            - tool: Screwing
+              doAfter: 2
+
+    - node: n14TableDeskWoodSmall
+      entity: N14TableDeskWoodSmall
+      edges:
+        - to: tableWoodFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 3
+            - tool: Screwing
+              doAfter: 1
+
+    - node: n14TableDeskMetal
+      entity: N14TableDeskMetal
+      edges:
+        - to: tableMetalFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 4
+          steps:
+            - tool: Welding
+              doAfter: 2
+            - tool: Prying
+              doAfter: 4
+
+    - node: n14TableDeskMetalLegs
+      entity: N14TableDeskMetalLegs
+      edges:
+        - to: tableMetalFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 4
+          steps:
+            - tool: Welding
+              doAfter: 2
+            - tool: Screwing
+              doAfter: 2
+
+    - node: n14TableDeskMetalSmall
+      entity: N14TableDeskMetalSmall
+      edges:
+        - to: tableMetalFrameDV
+          completed:
+            - !type:EmptyAllContainers
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 4
+          steps:
+            - tool: Welding
+              doAfter: 2
+            - tool: Screwing
+              doAfter: 2
+
+    - node: n14TableCasinoPool
+      entity: N14TableCasinoPool
+      edges:
+        - to: tableWoodFrameDV
           completed:
             - !type:SpawnPrototype
               prototype: MaterialWoodPlank1
               amount: 4
             - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 4
+            - !type:SpawnPrototype
               prototype: SheetSteel1
-              amount: 6
-            - !type:DeleteEntity
+              amount: 2
           steps:
+            - tool: Screwing
+              doAfter: 2
             - tool: Prying
-              doAfter: 4
-            - tool: Welding
-              doAfter: 4
+              doAfter: 2
+            - tool: Screwing
+              doAfter: 2
 
-
-    - node: N14DeskMetal
-      entity: N14TableDeskMetal
+    - node: n14TableCasinoCards
+      entity: N14TableCasinoCards
       edges:
-        - to: start
+        - to: tableWoodFrameDV
           completed:
-          - !type:SpawnPrototype
-            prototype: SheetSteel1
-            amount: 7
-          - !type:DeleteEntity
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 4
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 4
           steps:
-            - tool: Welding
-              doAfter: 5
+            - tool: Screwing
+              doAfter: 2
             - tool: Prying
               doAfter: 4
+
+# Counters
+
+    - node: tableCounterWoodDV
+      entity: TableCounterWoodDV
+      edges:
+        - to: counterWoodFrameDV
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: tableCounterCraftDV
+      entity: TableCounterCraftDV
+      edges:
+        - to: counterWoodFrameDV
+          completed:
+            - !type:SpawnPrototype
+              prototype: FloorTileItemWoodLarge
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: tableCounterMetalDV
+      entity: TableCounterMetalDV
+      edges:
+        - to: counterMetalFrameDV
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: tableMetalGrate
+      entity: N14TableMetalGrate
+      edges:
+        - to: counterMetalFrameDV
+          completed:
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 4
+          steps:
+            - tool: Prying
+              doAfter: 2

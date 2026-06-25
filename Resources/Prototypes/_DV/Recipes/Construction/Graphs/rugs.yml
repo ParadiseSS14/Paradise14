@@ -1,36 +1,4 @@
 - type: constructionGraph
-  id: N14RugMatRecipe
-  start: start
-  graph:
-    - node: start
-      edges:
-        - to: matBlank
-          completed:
-            - !type:SnapToGrid
-          steps:
-            - material: Cloth
-              amount: 3
-              doAfter: 1
-
-    - node: matBlank
-      entity: N14RugMat
-
-- type: constructionGraph
-  id: N14RugMatWelcomeRecipe
-  start: start
-  graph:
-    - node: start
-      edges:
-        - to: matWelcome
-          steps:
-            - material: Cloth
-              amount: 3
-              doAfter: 1
-
-    - node: matWelcome
-      entity: N14RugMatWelcome
-
-- type: constructionGraph
   id: N14RugRecipes
   start: start
   graph:
@@ -38,64 +6,203 @@
       actions:
         - !type:DestroyEntity
       edges:
-        - to: blueRug
-          completed:
-          - !type:SnapToGrid
+        - to: n14RugBlue
           steps:
             - material: FloorCarpetBlue
               amount: 4
-              doAfter: 1
-        - to: rugShag
-          completed:
-          - !type:SnapToGrid
+              doAfter: 2
+        - to: n14RugPurple
           steps:
-            - material: FloorCarpetBlue
+            - material: FloorCarpetPurple
               amount: 4
-              doAfter: 1
-        - to: brownRug
-          completed:
-          - !type:SnapToGrid
-          steps:
-            - material: FloorCarpetRed
-              amount: 2
-            - material: FloorCarpetGreen
-              amount: 2
-        - to: redRug
-          completed:
-          - !type:SnapToGrid
+        - to: n14RugRed
           steps:
             - material: FloorCarpetRed
               amount: 4
-              doAfter: 1
-        - to: orangeRug
-          completed:
-          - !type:SnapToGrid
+              doAfter: 2
+        - to: n14RugYellow
           steps:
             - material: FloorCarpetOrange
               amount: 4
-              doAfter: 1
-        - to: RubberMat
-          completed:
-          - !type:SnapToGrid
-          steps:
-            - material: Plastic
-              amount: 4
-              doAfter: 1
+              doAfter: 2
 
-    - node: RubberMat
-      entity: N14RugMatRubberLarge
-
-    - node: rugShag
-      entity: N14RugShag
-
-    - node: blueRug
+    - node: n14RugBlue
       entity: N14RugBlue
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CarpetBlue
+              amount: 4
+          steps:
+            - tool: Screwing
+              doAfter: 1
 
-    - node: brownRug
-      entity: N14RugBrown
+    - node: n14RugPurple
+      entity: N14RugPurple
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CarpetPurple
+              amount: 4
+          steps:
+            - tool: Screwing
+              doAfter: 1
 
-    - node: redRug
+    - node: n14RugRed
       entity: N14RugRed
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: Carpet
+              amount: 4
+          steps:
+            - tool: Screwing
+              doAfter: 1
 
-    - node: orangeRug
+    - node: n14RugYellow
       entity: N14RugYellow
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: CarpetOrange # When we get yellow carpet !
+              amount: 4
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+- type: constructionGraph
+  id: Mat
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity
+      edges:
+        - to: matFancyBlue
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matFancyPurple
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matFancyRed
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matFancyYellow
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matBlack
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matPurple
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matRed
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matBlue
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matLightBlue
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matGray
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matBrown
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matGray
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matGreen
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matLightBrown
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matOrange
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matWhite
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matYellow
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+        - to: matPink
+          steps:
+            - material: Cloth
+              amount: 4
+              doAfter: 2
+    - node: matFancyBlue
+      entity: MatFancyBlue
+    - node: matFancyPurple
+      entity: MatFancyPurple
+    - node: matFancyRed
+      entity: MatFancyRed
+    - node: matFancyYellow
+      entity: MatFancyYellow
+    - node: matBlack
+      entity: MatBlack
+    - node: matPurple
+      entity: MatPurple
+    - node: matRed
+      entity: MatRed
+    - node: matBlue
+      entity: MatBlue
+    - node: matLightBlue
+      entity: MatLightBlue
+    - node: matBrown
+      entity: MatBrown
+    - node: matGray
+      entity: MatGray
+    - node: matGreen
+      entity: MatGreen
+    - node: matLightBrown
+      entity: MatLightBrown
+    - node: matOrange
+      entity: MatOrange
+    - node: matWhite
+      entity: MatWhite
+    - node: matYellow
+      entity: MatYellow
+    - node: matPink
+      entity: MatPink

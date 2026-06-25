@@ -1,0 +1,425 @@
+- type: entity
+  abstract: true
+  parent: BaseStructureDynamic
+  id: BaseRug
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+  - type: Physics
+    canCollide: false
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 10
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              MaterialCloth1:
+                min: 3
+                max: 3
+
+#region Rugs
+
+- type: entity
+  parent: BaseRug
+  id: N14RugBlue
+  name: blue rug
+  description: A modern looking blue rug.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: blue
+  - type: Construction
+    graph: N14RugRecipes
+    node: n14RugBlue
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetBlue:
+            min: 2
+            max: 4
+
+- type: entity
+  parent: BaseRug
+  id: N14RugPurple
+  name: purple rug
+  description: A fancy looking purple rug.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: purple
+  - type: Construction
+    graph: N14RugRecipes
+    node: n14RugPurple
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetPurple:
+            min: 2
+            max: 4
+
+- type: entity
+  parent: BaseRug
+  id: N14RugRed
+  name: red rug
+  description: A fancily patterned red rug. Looks expensive.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: red
+  - type: Construction
+    graph: N14RugRecipes
+    node: n14RugRed
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Carpet:
+            min: 2
+            max: 4
+
+- type: entity
+  parent: BaseRug
+  id: N14RugYellow
+  name: yellow rug
+  description: A patterned yellow rug.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: yellow
+  - type: Construction
+    graph: N14RugRecipes
+    node: n14RugYellow
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetOrange:
+            min: 2
+            max: 4
+
+#endregion
+
+#region Mats
+
+- type: entity
+  parent: BaseRug
+  id: MatFancyBlue
+  name: fancy blue mat
+  description: A modern looking blue mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    state: blue
+  - type: Construction
+    graph: Mat
+    node: matFancyBlue
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetBlue:
+            min: 2
+            max: 2
+
+- type: entity
+  parent: BaseRug
+  id: MatFancyPurple
+  name: fancy purple mat
+  description: A fancy looking purple mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    state: purple
+  - type: Construction
+    graph: Mat
+    node: matFancyPurple
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetPurple:
+            min: 2
+            max: 2
+
+- type: entity
+  parent: BaseRug
+  id: MatFancyRed
+  name: fancy red mat
+  description: A fancily patterned red mat. Looks expensive.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    state: red
+  - type: Construction
+    graph: Mat
+    node: matFancyRed
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Carpet:
+            min: 2
+            max: 2
+
+- type: entity
+  parent: BaseRug
+  id: MatFancyYellow
+  name: fancy yellow mat
+  description: A patterned yellow mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    state: yellow
+  - type: Construction
+    graph: Mat
+    node: matFancyYellow
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetOrange: # Until we get yellow carpet.
+            min: 2
+            max: 2
+
+- type: entity
+  parent: BaseRug
+  id: MatBlack
+  name: black mat
+  description: A plain black mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#23242c"
+  - type: Construction
+    graph: Mat
+    node: matBlack
+
+- type: entity
+  parent: BaseRug
+  id: MatPurple
+  name: purple mat
+  description: A plain purple mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#5f406e"
+  - type: Construction
+    graph: Mat
+    node: matPurple
+
+- type: entity
+  parent: BaseRug
+  id: MatRed
+  name: red mat
+  description: A plain red mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#873221"
+  - type: Construction
+    graph: Mat
+    node: matRed
+
+- type: entity
+  parent: BaseRug
+  id: MatBlue
+  name: blue mat
+  description: A plain blue mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#356287"
+  - type: Construction
+    graph: Mat
+    node: matBlue
+
+- type: entity
+  parent: BaseRug
+  id: MatLightBlue
+  name: light blue mat
+  description: A plain light blue mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#557e9f"
+  - type: Construction
+    graph: Mat
+    node: matLightBlue
+
+- type: entity
+  parent: BaseRug
+  id: MatBrown
+  name: brown mat
+  description: A plain brown mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#723A02"
+  - type: Construction
+    graph: Mat
+    node: matBrown
+
+- type: entity
+  parent: BaseRug
+  id: MatGray
+  name: gray mat
+  description: A plain gray mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#999999"
+  - type: Construction
+    graph: Mat
+    node: matGray
+
+- type: entity
+  parent: BaseRug
+  id: MatGreen
+  name: green mat
+  description: A plain green mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#2a6e47"
+  - type: Construction
+    graph: Mat
+    node: matGreen
+
+- type: entity
+  parent: BaseRug
+  id: MatLightBrown
+  name: light brown mat
+  description: A plain light brown mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color: "#a58250"
+  - type: Construction
+    graph: Mat
+    node: matLightBrown
+
+- type: entity
+  parent: BaseRug
+  id: MatOrange
+  name: orange mat
+  description: A plain orange mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color:  "#9d480c"
+  - type: Construction
+    graph: Mat
+    node: matOrange
+
+- type: entity
+  parent: BaseRug
+  id: MatWhite
+  name: white mat
+  description: A plain white mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color:  "#EAE8E8"
+  - type: Construction
+    graph: Mat
+    node: matWhite
+
+- type: entity
+  parent: BaseRug
+  id: MatYellow
+  name: yellow mat
+  description: A plain yellow mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color:  "#d8d03c"
+  - type: Construction
+    graph: Mat
+    node: matYellow
+
+- type: entity
+  parent: BaseRug
+  id: MatPink
+  name: pink mat
+  description: A plain pink mat.
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/mats.rsi
+    layers:
+    - state: base
+      color:  "#9b3170"
+  - type: Construction
+    graph: Mat
+    node: matPink

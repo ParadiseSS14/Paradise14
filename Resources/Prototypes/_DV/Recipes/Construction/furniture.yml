@@ -427,36 +427,76 @@
   conditions:
     - !type:TileNotBlocked
 
-- type: construction
-  id: N14WoodTableFrame
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14WoodFrame
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
+#region N14
 
-# N14 Stuffs - Desks/Tables/Counters/Frame
+# N14 Stuffs - Wood Desks/Tables/Counters/Frame
+
 - type: construction
-  id: N14MetalTableFrame
+  id: TableWoodFrameDV
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14MetalFrame
+  targetNode: tableWoodFrameDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
+  hide: true
 
 - type: construction
   id: N14TableDeskWood
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14DeskWood
+  targetNode: n14TableDeskWood
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: N14TableDeskWoodMetal
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: n14TableDeskWoodMetal
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: N14TableDeskWoodSmall
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: n14TableDeskWoodSmall
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: N14TableCasinoPool
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: n14TableCasinoPool
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: N14TableCasinoCards
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: n14TableCasinoCards
   category: construction-category-furniture
   objectType: Structure
   placementMode: AlignTileNonDense
@@ -468,7 +508,7 @@
   id: N14TableWoodenSquareWide
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodSquareWide
+  targetNode: n14TableWoodenSquareWide
   category: construction-category-furniture
   objectType: Structure
   placementMode: AlignTileNonDense
@@ -480,7 +520,7 @@
   id: N14TableWoodenOvalWide
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodWideOval
+  targetNode: n14TableWoodenOvalWide
   category: construction-category-furniture
   objectType: Structure
   placementMode: AlignTileNonDense
@@ -492,7 +532,7 @@
   id: N14TableWoodSquare
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodSquare
+  targetNode: n14TableWoodSquare
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -504,7 +544,7 @@
   id: N14TableWoodRound
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodRound
+  targetNode: n14TableWoodRound
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -516,7 +556,7 @@
   id: N14TableWoodLow
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodLow
+  targetNode: n14TableWoodLow
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -528,7 +568,7 @@
   id: N14TableWoodStand
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodStand
+  targetNode: n14TableWoodStand
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -537,24 +577,24 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: N14TableCounter
+  id: CounterWoodFrameDV
   name: structure-furniture-fancy-counter
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodCounter
+  targetNode: counterWoodFrameDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
+  - !type:TileNotBlocked
 
 - type: construction
-  id: N14TableCounterBend
-  name: structure-furniture-fancy-counter-corner
+  id: TableCounterWoodDV
+  name: structure-furniture-fancy-counter
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodCounterBend
+  targetNode: tableCounterWoodDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -563,37 +603,11 @@
     - !type:TileNotBlocked
 
 - type: construction
-  id: N14TableCounterIntersect
-  name: structure-furniture-fancy-counter-junction
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14WoodCounterIntersect
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableCounterCross
-  name: structure-furniture-fancy-counter-cross
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14WoodCounterCross
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableCounterCraft
+  id: TableCounterCraftDV
   name: structure-furniture-shoddy-counter
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodCraftCounter
+  targetNode: tableCounterCraftDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
@@ -601,136 +615,214 @@
   conditions:
     - !type:TileNotBlocked
 
-- type: construction
-  id: N14TableCounterCraftBend
-  name: structure-furniture-shoddy-counter-corner
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14WoodCraftCounterBend
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
+#region N14 Stuffs - Metal Desks/Tables/Counters/Frame
 
 - type: construction
-  id: N14TableCounterCraftIntersect
-  name: structure-furniture-shoddy-counter-junction
+  id: TableMetalFrameDV
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14WoodCraftCounterIntersect
+  targetNode: tableMetalFrameDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableCounterCraftCross
-  name: structure-furniture-shoddy-counter-cross
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14WoodCraftCounterCross
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
+  - !type:TileNotBlocked
+  hide: true
 
 - type: construction
   id: N14TableMetalRound
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14MetalRound
+  targetNode: n14TableMetalRound
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
+  - !type:TileNotBlocked
 
 - type: construction
-  id: N14TableCounterMetal
-  name: structure-furniture-fancy-steel-counter
+  id: N14TableMetalRolling
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14MetalCounter
+  targetNode: n14TableMetalRolling
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableCounterMetalBend
-  name: structure-furniture-fancy-steel-counter-corner
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14MetalCounterBend
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableMetalCounterIntersect
-  name: structure-furniture-fancy-steel-counter-junction
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14MetalCounterIntersect
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
-
-- type: construction
-  id: N14TableCounterMetalCross
-  name: structure-furniture-fancy-steel-counter-cross
-  graph: N14TableRecipes
-  startNode: start
-  targetNode: N14MetalCounterCross
-  category: construction-category-furniture
-  objectType: Structure
-  placementMode: SnapgridCenter
-  canBuildInImpassable: false
-  conditions:
-    - !type:TileNotBlocked
+  - !type:TileNotBlocked
 
 - type: construction
   id: N14TableDeskMetal
   graph: N14TableRecipes
   startNode: start
-  targetNode: N14DeskMetal
+  targetNode: n14TableDeskMetal
   category: construction-category-furniture
   objectType: Structure
   placementMode: AlignTileNonDense
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
+  - !type:TileNotBlocked
 
-# N14 Chair
 - type: construction
-  id: N14ChairRetro
-  graph: N14Seat
+  id: N14TableDeskMetalLegs
+  graph: N14TableRecipes
   startNode: start
-  targetNode: N14ChairRetro
+  targetNode: n14TableDeskMetalLegs
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14TableDeskMetalSmall
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: n14TableDeskMetalSmall
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: AlignTileNonDense
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: TableCounterMetalDV
+  name: structure-furniture-fancy-steel-counter
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: tableCounterMetalDV
   category: construction-category-furniture
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
   conditions:
-    - !type:TileNotBlocked
-  hide: false
+  - !type:TileNotBlocked
 
-#Colored Comfy Chairs
+- type: construction
+  id: N14TableMetalGrate
+  graph: N14TableRecipes
+  startNode: start
+  targetNode: tableMetalGrate
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+  # N14 Chairs
+- type: construction
+  id: N14ChairArmchair
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairArmchair
+  category: construction-category-furniture
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairOfficeErgonomic
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairErgonomic
+  category: construction-category-furniture
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairDiner
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairDiner
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairCaptain
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairCaptain
+  category: construction-category-furniture
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairRetro
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairRetro
+  category: construction-category-furniture
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairDinerLeft
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairDinerLeft
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairDinerRight
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairDinerRight
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairDinerCornerLeft
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairDinerCornerLeft
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: N14ChairDinerCornerRight
+  graph: N14Seat
+  startNode: start
+  targetNode: n14ChairDinerCornerRight
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+#endregion
+
+  #Colored Comfy Chairs
 - type: construction
   id: ComfyChairGreen
   graph: Seat

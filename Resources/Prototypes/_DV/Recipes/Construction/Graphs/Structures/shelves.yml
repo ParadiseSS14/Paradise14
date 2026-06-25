@@ -1,0 +1,233 @@
+- type: constructionGraph
+  id: StandingShelf
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity
+      edges:
+        - to: smallWoodStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: WoodPlank
+              amount: 3
+              doAfter: 2
+        - to: smallMetalStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Steel
+              amount: 3
+              doAfter: 2
+        - to: largeWoodStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: WoodPlank
+              amount: 4
+              doAfter: 3
+        - to: largeMetalStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - material: Steel
+              amount: 4
+              doAfter: 2
+        - to: largeWoodDrawerStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - material: WoodPlank
+              amount: 4
+              doAfter: 3
+        - to: metalStandingShelfMedical
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - material: Glass
+              amount: 2
+              doAfter: 2
+            - material: Steel
+              amount: 4
+              doAfter: 3
+        - to: metalStandingShelf
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Steel
+              amount: 5
+              doAfter: 2
+        - to: fruitStand
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - material: WoodPlank
+              amount: 4
+              doAfter: 2
+        - to: foodStand
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 1
+            - material: Steel
+              amount: 5
+              doAfter: 3
+
+## Deconstruction
+# Small Shelves
+
+    - node: smallWoodStandingShelf
+      entity: SmallWoodStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 3
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: smallMetalStandingShelf
+      entity: SmallMetalStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 3
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+  # Large Shelves
+    - node: largeWoodStandingShelf
+      entity: LargeWoodStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 4
+            - !type:DeleteEntity
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: largeMetalStandingShelf
+      entity: LargeMetalStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 5
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: largeWoodDrawerStandingShelf
+      entity: LargeWoodDrawerStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 4
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: metalStandingShelfMedical
+      entity: MetalStandingShelfMedical
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 5
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 2
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: metalStandingShelf
+      entity: MetalStandingShelf
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 5
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 2
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+  # Stands
+
+    - node: fruitStand
+      entity: FruitStand
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 4
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 1
+            - !type:DeleteEntity
+          steps:
+            - tool: Prying
+              doAfter: 2
+
+    - node: foodStand
+      entity: FoodStand
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 6
+            - !type:DeleteEntity
+          steps:
+            - tool: Screwing
+              doAfter: 2
