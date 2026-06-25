@@ -11,6 +11,7 @@
     size: Normal
   - type: Tag
     tags:
+      - DroneUsable
       - RawMaterial
   - type: Damageable
     damageContainer: Inorganic
@@ -41,6 +42,7 @@
     - cardboard_2
     - cardboard_3
   - type: Sprite
+    sprite: _Impstation/Objects/Materials/materials.rsi #imp edit
     state: cardboard_3
     layers:
     - state: cardboard_3
@@ -55,14 +57,28 @@
         - ReagentId: Cellulose
           Quantity: 6
   - type: Item
+    sprite: _Impstation/Objects/Materials/materials.rsi #imp edit
     heldPrefix: cardboard
-  - type: FloorTile
-    outputs:
-    - Plating
-  - type: SpawnAfterInteract #Nuke after convert to FloorTile
-    prototype: CarpetCard
-    doAfter: 0.5
-    removeOnInteract: true
+  #- type: UserInterface # DeltaV comment - we don't have this UI!
+  #  interfaces:
+  #    enum.ShortConstructionUiKey.Key:
+  #      type: ShortConstructionMenuBUI
+  #- type: ActivatableUI
+  #  key: enum.ShortConstructionUiKey.Key
+  #- type: ShortConstruction
+  #  prototypes:
+  #  - Cardwall
+  #  - WindowCardboard
+  #  - WindowDirectionalCardboard
+  #  - ChairCardboard
+  #  - TileCardboard
+  #  - CardDoor
+  - type: Tag
+    tags:
+      - ClothMade
+      - DroneUsable
+      - RawMaterial
+  # imp edit end
 
 - type: entity
   parent: MaterialCardboard
@@ -145,6 +161,7 @@
   - type: Tag
     tags:
       - ClothMade
+      - DroneUsable
       - Gauze
       - RawMaterial
       - ConstructionMaterial
@@ -212,6 +229,7 @@
   - type: Tag
     tags:
       - ClothMade
+      - DroneUsable
       - RawMaterial
       - ConstructionMaterial
   - type: Item
@@ -255,6 +273,7 @@
   - type: Tag
     tags:
     - Wooden
+    - DroneUsable
     - RawMaterial
     - ConstructionMaterial
   - type: Extractable
@@ -444,6 +463,7 @@
   - type: Tag
     tags:
       - ClothMade
+      - DroneUsable
       - RawMaterial
       - Boll
   - type: Material
