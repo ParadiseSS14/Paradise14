@@ -87,6 +87,7 @@ namespace Content.IntegrationTests.Tests
             "CentComm",
             "MeteorArena",
             "Academy", //DeltaV
+            "Anvil", //DeltaV
             "Arena", // DeltaV
             "ArenaMedieval", //DeltaV
             "Asterisk", // DeltaV
