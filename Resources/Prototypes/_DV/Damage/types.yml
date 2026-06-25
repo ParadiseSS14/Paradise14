@@ -1,6 +1,6 @@
 - type: damageType
-  id: Ion
-  name: damage-type-ion
+  id: Shadow
+  name: damage-type-shadow
   armorCoefficientPrice: 1
   armorFlatPrice: 1
 
