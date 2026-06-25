@@ -90,7 +90,7 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         Stop(entity);
     }
 
-    private void Stop(Entity<JukeboxComponent> entity)
+    public void Stop(Entity<JukeboxComponent> entity) // DeltaV - we need that
     {
         Audio.SetState(entity.Comp.AudioStream, AudioState.Stopped);
         Dirty(entity);

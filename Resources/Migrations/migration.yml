@@ -766,3 +766,8 @@ LeftFootHuman: null
 RightLegSkeleton: null
 OrganRatStomach: null
 TorsoHuman: null
+
+# 2026-06-02
+# DeltaV Screens
+Screen: StatusDisplay
+ArrivalsShuttleTimer: StatusDisplayShuttle
