@@ -15,6 +15,7 @@
     tags:
     - Sheet
     - Metal
+    - TiderAnvilParts #SL
     - ConstructionMaterial
   - type: Damageable
     damageContainer: Inorganic
@@ -198,6 +199,11 @@
         - ReagentId: Carbon
           Quantity: 1
         canReact: false
+  # DeltaV - made it uncraftable
+  #- type: Butcherable #SL start
+  #  butcheringType: Knife
+  #  spawned:
+  #    - id: PlasteelFilament #SL end
 
 - type: entity
   parent: SheetPlasteel

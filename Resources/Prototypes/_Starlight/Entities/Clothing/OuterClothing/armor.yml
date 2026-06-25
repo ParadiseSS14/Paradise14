@@ -64,6 +64,9 @@
         Slash: 0.65
         Piercing: 0.70
         Heat: 0.85
+  - type: ClothingSpeedModifier #Delta-V Added Speed modifiers
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: ExplosionResistance
     damageCoefficient: 0.90
 
@@ -77,6 +80,8 @@
     sprite: _Starlight/Clothing/OuterClothing/Armor/paladin.rsi
   - type: Clothing
     sprite: _Starlight/Clothing/OuterClothing/Armor/paladin.rsi
+  - type: Item # Delta-V - Made it Ginormous from huge
+    size: Ginormous
   - type: Armor 
     modifiers:
       coefficients:
@@ -84,8 +89,8 @@
         Slash: 0.50
         Piercing: 0.55
         Heat: 0.85
-  - type: ClothingSpeedModifier
-    walkModifier: 0.85
-    sprintModifier: 0.85
+  - type: ClothingSpeedModifier #Delta-V Changed modifier from 85% to 70%
+    walkModifier: 0.70
+    sprintModifier: 0.70
   - type: ExplosionResistance
     damageCoefficient: 0.85
