@@ -1,0 +1,69 @@
+- type: entity
+  parent: BaseHypospray
+  id: SRTEpsiloninjector
+  name: SRT pacifying agent Injector
+  description: A self-refilling injector for rapid administration of riot control agents.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      hypospray:
+        maxVol: 10
+        reagents:
+        - ReagentId: Amnestizine
+          Quantity: 10
+  - type: SolutionRegeneration
+    solution: hypospray
+    generated:
+      reagents:
+      - ReagentId: Amnestizine
+        Quantity: 0.5
+  - type: UseDelay
+    delay: 1.5
+  - type: Injector
+    solutionName: hypospray
+    currentTransferAmount: null
+    activeModeProtoId: JetInjectorDynamicMode
+    allowedModes:
+    - JetInjectorDynamicMode
+    - JetInjectorInjectMode
+  - type: Sprite
+    sprite: _DV/Objects/Medical/SRTHypo.rsi
+    state: Combat_Hypo_SRT_Epsilon
+  - type: Tag
+    tags:
+    - JetInjector
+
+- type: entity
+  parent: BaseHypospray
+  id: SRTBlackinjector #if you give this to the crew i WILL find you
+  name: SRT Nanite Injector
+  description: A extremely expensive self-refilling injector for combat related trauma treatment.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      hypospray:
+        maxVol: 20
+        reagents:
+        - ReagentId: combatnanites
+          Quantity: 20
+  - type: SolutionRegeneration
+    solution: hypospray
+    generated:
+      reagents:
+      - ReagentId: combatnanites
+        Quantity: 0.5
+  - type: UseDelay
+    delay: 1.5
+  - type: Injector
+    solutionName: hypospray
+    currentTransferAmount: null
+    activeModeProtoId: JetInjectorDynamicMode
+    allowedModes:
+    - JetInjectorDynamicMode
+    - JetInjectorInjectMode
+  - type: Sprite
+    sprite: _DV/Objects/Medical/SRTHypo.rsi
+    state: Combat_Hypo_SRT
+  - type: Tag
+    tags:
+    - JetInjector
