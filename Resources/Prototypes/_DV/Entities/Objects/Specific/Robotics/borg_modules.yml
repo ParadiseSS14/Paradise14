@@ -246,7 +246,7 @@
     - item: CrayonMagic
     - item: HandLabeler
     - item: SprayPainter
-      hand:
+      hand: &spraypainter-hand
         emptyRepresentative: SprayPainter
         emptyLabel: borg-slot-spraypaint-empty
         whitelist:
