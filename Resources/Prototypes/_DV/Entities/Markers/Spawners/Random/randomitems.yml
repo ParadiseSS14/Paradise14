@@ -363,6 +363,14 @@
         - id: PlantBGoneSpray
         - id: WeedSpray
         - id: PestSpray
+      #Wallets
+      - !type:GroupSelector
+        children:
+        - id: ClothingWalletLeatherBrown
+        - id: ClothingWalletLeatherBlack
+        - id: ClothingWalletLeatherRed
+        - id: ClothingWalletLeatherBlue
+        - id: ClothingWalletLeatherGreen
     #Rare
     - !type:GroupSelector
       children:
@@ -644,3 +652,28 @@
         - id: ClothingBackpackSatchelSmugglerUnanchored
         - id: RandomSatchelSpawner
           weight: 0.10
+      - !type:GroupSelector
+        children:
+        - !type:GroupSelector
+          children:
+          - id: ClothingWalletLeatherPirate
+          - id: ClothingWalletLeatherArcadia
+          - id: ClothingWalletLeatherPunk
+          - id: ClothingWalletLeatherLizard
+            weight: 0.50
+        - !type:GroupSelector
+          weight: 1.5
+          children:
+          - id: ClothingWalletLeatherBrownFilledRandom
+          - id: ClothingWalletLeatherBlackFilledRandom
+          - id: ClothingWalletLeatherRedFilledRandom
+          - id: ClothingWalletLeatherBlueFilledRandom
+          - id: ClothingWalletLeatherGreenFilledRandom
+          - id: ClothingWalletLeatherPirateFilledRandom
+            weight: 0.75
+          - id: ClothingWalletLeatherArcadiaFilledRandom
+            weight: 0.75
+          - id: ClothingWalletLeatherPunkFilledRandom
+            weight: 0.75
+          - id: ClothingWalletLeatherLizardFilledRandom
+            weight: 0.50
