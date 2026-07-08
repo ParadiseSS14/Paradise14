@@ -298,11 +298,7 @@ public sealed class SharedKitchenSpikeSystem : EntitySystem
         var index = rand.Next(butcherable.SpawnedEntities.Count);
         var entry = butcherable.SpawnedEntities[index];
 
-        var uid = PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
-        _metaDataSystem.SetEntityName(uid,
-            Loc.GetString("comp-kitchen-spike-meat-name",
-                ("name", Name(uid)),
-                ("victim", args.Target)));
+        PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
 
         // Decrease the amount since we spawned an entity from that entry.
         entry.Amount--;
