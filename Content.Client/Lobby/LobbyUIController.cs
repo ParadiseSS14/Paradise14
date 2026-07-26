@@ -172,12 +172,12 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         if (character is not HumanoidCharacterProfile humanoid)
         {
             PreviewPanel.ProfilePreviewSpriteView.ClearPreview();
-            PreviewPanel.SetSummaryText(string.Empty);
+            PreviewPanel.SetSummaryText(string.Empty, string.Empty);
             return;
         }
 
         PreviewPanel.ProfilePreviewSpriteView.LoadPreview(humanoid);
-        PreviewPanel.SetSummaryText(humanoid.Summary);
+        PreviewPanel.SetSummaryText(humanoid.Summary, humanoid.Age.ToString());
     }
 
     private void RefreshProfileEditor()
