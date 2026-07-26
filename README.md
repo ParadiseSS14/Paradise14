@@ -85,11 +85,11 @@ This project does not accept low-effort or wholesale AI-generated contributions.
 
 1. Clone this repo:
 ```shell
-git clone https://github.com/DeltaV-Station/Delta-v.git
+git clone https://github.com/ParadiseSS14/Paradise14.git
 ```
 2. Go to the project folder and run `RUN_THIS.py` to initialize the submodules and load the engine:
 ```shell
-cd Delta-v
+cd Paradise14
 python RUN_THIS.py
 ```
 3. Compile the solution:
@@ -102,7 +102,7 @@ Build the server using `dotnet build`.
 
 Read [LEGAL.md](/LEGAL.md) for legal information regarding the code licensing.
 
-Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/DeltaV-Station/Delta-v/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
+Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/ParadiseSS14/Paradise14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
 Code taken from [Project Starlight](https://github.com/ss14Starlight/space-station-14) was taken in accordance with the [Starlight License](./LICENSE-Starlight.txt).
 
