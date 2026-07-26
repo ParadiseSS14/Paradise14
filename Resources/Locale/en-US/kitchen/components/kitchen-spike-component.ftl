@@ -32,8 +32,6 @@ comp-kitchen-spike-unhook-verb = Unhook
 
 comp-kitchen-spike-hooked = [color=red]{ CAPITALIZE(THE($victim)) } is on this spike![/color]
 
-comp-kitchen-spike-meat-name = { $name } ({ $victim })
-
 comp-kitchen-spike-victim-examine = [color=orange]{ CAPITALIZE(SUBJECT($target)) } looks quite lean.[/color]
 
 comp-kitchen-spike-deconstruct-occupied = Next, [color=red]unhook the body[/color].

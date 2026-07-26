@@ -38,7 +38,6 @@ public sealed class SharedKitchenSpikeSystem : EntitySystem
     [Dependency] private readonly ISharedAdminLogManager _logger = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
     [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
     [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
@@ -295,11 +294,7 @@ public sealed class SharedKitchenSpikeSystem : EntitySystem
         var index = rand.Next(butcherable.SpawnedEntities.Count);
         var entry = butcherable.SpawnedEntities[index];
 
-        var uid = PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
-        _metaDataSystem.SetEntityName(uid,
-            Loc.GetString("comp-kitchen-spike-meat-name",
-                ("name", Name(uid)),
-                ("victim", args.Target)));
+        PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
 
         // Decrease the amount since we spawned an entity from that entry.
         entry.Amount--;
