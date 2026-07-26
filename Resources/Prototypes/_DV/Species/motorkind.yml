@@ -1,7 +1,7 @@
 - type: species
   id: Motorkind
   name: species-name-motorkind
-  roundStart: true
+  roundStart: false
   prototype: MobMotorkind
   defaultSkinTone: "#cdb369"
   dollPrototype: AppearanceMotorkind

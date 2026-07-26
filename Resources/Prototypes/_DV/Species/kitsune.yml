@@ -1,7 +1,7 @@
 - type: species
   id: Kitsune
   name: species-name-kitsune
-  roundStart: true
+  roundStart: false
   prototype: MobKitsune
   dollPrototype: AppearanceKitsune
   skinColoration: HumanToned
