@@ -95,7 +95,7 @@
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:StationAiSpawnEntityActionEvent
-      entityAction: StationAiHolopointer
+      entity: StationAiHolopointer
 
 - type: entity
   id: StationAiHolopointer
@@ -138,9 +138,9 @@
       - BorgChassis
     event: !type:StationAiHealthChangeActionEvent
       damage:
-        types:
-          Heat: -50
-          Blunt: -50
+        groups:
+          Burn: -50
+          Brute: -50
 
 - type: entity
   id: ActionStationAiEmergencySealant

@@ -184,8 +184,7 @@ public sealed class OracleSystem : EntitySystem
 
         while (i != 0)
         {
-            var entityToSpawn = _random.Next(0, 2) == 0 ? "MaterialBluespace1" : "CrystalNormality";
-            Spawn(entityToSpawn, Transform(user).Coordinates);
+            Spawn("MaterialBluespace1", Transform(user).Coordinates);
             i--;
         }
 

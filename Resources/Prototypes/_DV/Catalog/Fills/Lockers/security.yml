@@ -213,7 +213,6 @@
     - id: ClothingOuterArmorPlateCarrier
     - id: ClothingOuterArmorDuraVest
     - id: ClothingOuterArmorBasicSlim
-    - id: TicketPad
 
 - type: entityTable
   id: FillLockerBrigmedicDeltaV
@@ -238,5 +237,3 @@
     - id: ClothingHeadsetSecurity
     - id: LunchboxSecurityFilledRandom
       prob: 0.3
-    - id: DVBoxEvidenceBags
-      amount: 2

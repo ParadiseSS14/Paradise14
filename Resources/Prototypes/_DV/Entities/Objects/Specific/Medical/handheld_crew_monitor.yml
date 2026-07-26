@@ -25,5 +25,6 @@
     deviceNetId: Wireless
     receiveFrequencyId: NTNet # DeltaV - NTNet
   - type: WirelessNetworkConnection
-    range: 3600
+    range: 500
+  - type: StationLimitedNetwork
   - type: Appearance

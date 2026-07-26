@@ -28,9 +28,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using System.Numerics;
 using Content.Shared._DV.Polymorph;
-using Content.Shared._Floof.OfferItem;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Buckle;
 
 namespace Content.Shared._DV.Carrying;
 
@@ -71,7 +69,7 @@ public sealed class CarryingSystem : EntitySystem
         SubscribeLocalEvent<BeingCarriedComponent, GettingInteractedWithAttemptEvent>(OnInteractedWith);
         SubscribeLocalEvent<BeingCarriedComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<BeingCarriedComponent, StartClimbEvent>(OnDrop);
-        SubscribeLocalEvent<BeingCarriedComponent, BuckledEvent>(OnBuckle);
+        SubscribeLocalEvent<BeingCarriedComponent, BuckledEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, UnbuckledEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, StrappedEvent>(OnDrop);
         SubscribeLocalEvent<BeingCarriedComponent, UnstrappedEvent>(OnDrop);
@@ -183,15 +181,14 @@ public sealed class CarryingSystem : EntitySystem
     /// </summary>
     private void OnInteractionAttempt(Entity<BeingCarriedComponent> ent, ref InteractionAttemptEvent args)
     {
-        // Floofstation - no - this prevents the person from escaping and more.
-        // if (args.Target is not {} target)
-        //     return;
-        //
-        // var targetParent = Transform(target).ParentUid;
-        //
-        // var carrier = ent.Comp.Carrier;
-        // if (target != carrier && targetParent != carrier && targetParent != ent.Owner)
-        //     args.Cancelled = true;
+        if (args.Target is not {} target)
+            return;
+
+        var targetParent = Transform(target).ParentUid;
+
+        var carrier = ent.Comp.Carrier;
+        if (target != carrier && targetParent != carrier && targetParent != ent.Owner)
+            args.Cancelled = true;
     }
 
     private void OnMoveAttempt(Entity<BeingCarriedComponent> ent, ref UpdateCanMoveEvent args)
@@ -206,9 +203,8 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnInteractedWith(Entity<BeingCarriedComponent> ent, ref GettingInteractedWithAttemptEvent args)
     {
-        // Floofstation - why?
-        // if (args.Uid != ent.Comp.Carrier)
-        //     args.Cancelled = true;
+        if (args.Uid != ent.Comp.Carrier)
+            args.Cancelled = true;
     }
 
     private void OnPullAttempt(Entity<BeingCarriedComponent> ent, ref PullAttemptEvent args)
@@ -219,13 +215,6 @@ public sealed class CarryingSystem : EntitySystem
     private void OnDrop<TEvent>(Entity<BeingCarriedComponent> ent, ref TEvent args) // Augh
     {
         DropCarried(ent.Comp.Carrier, ent);
-    }
-
-    private void OnBuckle(Entity<BeingCarriedComponent> ent, ref BuckledEvent args)
-    {
-        // Buckling to a bed already handles the reparenting to the entity that the carried
-        // entity is buckled to, and then relays the BuckledEvent, so don't reparent to the grid.
-        DropCarried(ent.Comp.Carrier, ent, attachToGrid: false);
     }
 
     private void OnRemoved(Entity<BeingCarriedComponent> ent, ref ComponentRemove args)
@@ -253,8 +242,7 @@ public sealed class CarryingSystem : EntitySystem
         args.Handled = true;
     }
 
-    // Floofstation - made public
-    public void StartCarryDoAfter(EntityUid carrier, Entity<CarriableComponent> carried)
+    private void StartCarryDoAfter(EntityUid carrier, Entity<CarriableComponent> carried)
     {
         TimeSpan length = GetPickupDuration(carrier, carried);
 
@@ -309,11 +297,8 @@ public sealed class CarryingSystem : EntitySystem
         if (_net.IsClient) // no spawning prediction
             return;
 
-        for (var x = 0; x < Comp<CarriableComponent>(carried).FreeHandsRequired; x++)
-        {
-            if (_virtualItem.TrySpawnVirtualItemInHand(carried, carrier, out var virtualItem))
-                EnsureComp<OfferableVirtualItemComponent>(virtualItem.Value);
-        }
+        _virtualItem.TrySpawnVirtualItemInHand(carried, carrier);
+        _virtualItem.TrySpawnVirtualItemInHand(carried, carrier);
     }
 
     public bool TryCarry(EntityUid carrier, Entity<CarriableComponent?> toCarry)
@@ -335,9 +320,9 @@ public sealed class CarryingSystem : EntitySystem
         return true;
     }
 
-    public void DropCarried(EntityUid carrier, EntityUid carried, bool attachToGrid = true)
+    public void DropCarried(EntityUid carrier, EntityUid carried)
     {
-        Drop(carried, attachToGrid);
+        Drop(carried);
         CleanupCarrier(carrier, carried);
     }
 
@@ -349,15 +334,12 @@ public sealed class CarryingSystem : EntitySystem
         _movementSpeed.RefreshMovementSpeedModifiers(carrier);
     }
 
-    private void Drop(EntityUid carried, bool attachToGrid = true)
+    private void Drop(EntityUid carried)
     {
         RemComp<BeingCarriedComponent>(carried);
         RemComp<KnockedDownComponent>(carried); // TODO SHITMED: make sure this doesnt let you make someone with no legs walk
         _actionBlocker.UpdateCanMove(carried);
-
-        // Some systems will handle re-parenting and then throw an event, and this changes the parent when it should not
-        if (attachToGrid)
-            _transform.AttachToGridOrMap(carried);
+        Transform(carried).AttachToGridOrMap();
         _standingState.Stand(carried);
     }
 
@@ -376,10 +358,6 @@ public sealed class CarryingSystem : EntitySystem
 
     public bool CanCarry(EntityUid carrier, Entity<CarriableComponent> carried)
     {
-        var handsRequired = carried.Comp.FreeHandsRequired; // imp
-        if (TryComp<CarrierOneHandComponent>(carrier, out _))// && !carried.Comp.OneHandOverride)
-            handsRequired = 1;
-
         return
             carrier != carried.Owner &&
             // can't carry multiple people, even if you have 4 hands it will break invariants when removing carryingcomponent for first carried person
@@ -390,7 +368,7 @@ public sealed class CarryingSystem : EntitySystem
             !HasComp<BeingCarriedComponent>(carrier) &&
             !HasComp<BeingCarriedComponent>(carried) &&
             // finally check that there are enough free hands
-            TryComp<HandsComponent>(carrier, out var hands) && _hands.CountFreeHands((carrier, hands)) >= handsRequired;
+            TryComp<HandsComponent>(carrier, out var hands) && _hands.CountFreeHands((carrier, hands)) >= carried.Comp.FreeHandsRequired;
     }
 
     private float MassContest(EntityUid roller, EntityUid target)

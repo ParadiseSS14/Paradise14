@@ -13,11 +13,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
-
 
 - type: entity
   parent: ClothingNeckBase
@@ -35,10 +30,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -54,10 +45,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -73,10 +60,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -92,10 +75,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -111,10 +90,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -130,10 +105,6 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
 
 - type: entity
   parent: ClothingNeckBase
@@ -151,8 +122,3 @@
     tags:
       - Medal
       - WhitelistChameleon
-  - type: WearerGetsExamineText # imp
-    thing: obvious-thing-medal
-    examineText: obvious-x-medal-nothing
-    pocketEvident: true
-
